@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block page_title %}Live Camera{% endblock %}
+{% block content %}
+<section class="content-grid two-col">
+    <article class="panel">
+        <p class="eyebrow">OpenCV Live Mode</p>
+        <h2>Camera Ball Detection</h2>
+        <p>Use this live feed for real-time ball highlighting from the webcam connected to this PC. On mobile Chrome, open this page from the mobile link printed in the terminal and keep the phone on the same Wi-Fi.</p>
+        <div class="decision-strip">
+            <div><span>Status</span><strong data-live-status>Connecting to stream</strong></div>
+            <div><span>Mode</span><strong>PC webcam detection</strong></div>
+        </div>
+        <div class="form-actions mt-3">
+            <button class="btn btn-primary-thirdeye" type="button" data-live-retry><i class="bi bi-arrow-clockwise"></i> Retry Stream</button>
+            <a class="btn btn-outline-thirdeye" href="{{ url_for('video_feed') }}" target="_blank" rel="noreferrer"><i class="bi bi-box-arrow-up-right"></i> Open Stream</a>
+            <a class="btn btn-outline-thirdeye" href="/lbw"><i class="bi bi-arrow-left"></i> Back to LBW Upload</a>
+        </div>
+    </article>
+
+    <article class="panel live-panel">
+        <div class="live-stream-wrap">
+            <img
+                src="{{ url_for('video_feed', v=static_version|default(20260618)) }}"
+                class="live-feed"
+                alt="Live camera feed"
+                data-live-feed
+                data-stream-src="{{ url_for('video_feed') }}">
+            <div class="live-stream-message" data-live-message>
+                <strong>Connecting to live camera...</strong>
+                <span>If this stays blank on phone, tap Retry Stream or Open Stream.</span>
+            </div>
+        </div>
+    </article>
+</section>
+{% endblock %}

@@ -1,0 +1,53 @@
+<!-- templates/report.html -->
+
+{% extends "base.html" %}
+
+{% block content %}
+<section class="container small">
+    <div class="report-paper">
+        <h1>ThirdEye Analysis Report</h1>
+        <p class="muted">Generated cricket AI practice analysis report.</p>
+
+        <hr>
+
+        <p><b>Player/User:</b> {{ row.name or "Unknown" }}</p>
+        <p><b>Email:</b> {{ row.email or "-" }}</p>
+        <p><b>Date:</b> {{ row.created_at }}</p>
+        <p><b>Module:</b> {{ row.module }}</p>
+        <p><b>Input Type:</b> {{ row.input_type }}</p>
+
+        <hr>
+
+        <p><b>Decision / Result:</b> {{ row.decision or "-" }}</p>
+        <p><b>Ball Speed:</b> {{ row.ball_speed or "-" }} km/h</p>
+        <p><b>Bowling Pace Type:</b> {{ row.pace_type or "-" }}</p>
+        <p><b>Pitch Type:</b> {{ row.pitch_type or "-" }}</p>
+        <p><b>Estimated Distance:</b> {{ row.estimated_distance or "-" }} m</p>
+        <p><b>Detector Used:</b> {{ row.detector_used or "-" }}</p>
+
+        <hr>
+
+        {% if row.processed_video %}
+            <h3>Processed Video</h3>
+
+            <video controls width="100%">
+                <source src="/{{ row.processed_video }}" type="video/mp4">
+            </video>
+        {% endif %}
+
+        {% if row.heatmap %}
+            <h3>Heatmap</h3>
+            <img src="/{{ row.heatmap }}" class="heatmap-img">
+        {% endif %}
+        <a class="btn" href="/download-pdf-report/{{ row.id }}">Download PDF Report</a>
+
+        <a class="btn" href="/download-report/{{ row.id }}">Download Text Report</a>
+
+        {% if session.role == "admin" %}
+            <a class="btn ghost" href="/admin">Back to Admin</a>
+        {% else %}
+            <a class="btn ghost" href="/history">Back to History</a>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

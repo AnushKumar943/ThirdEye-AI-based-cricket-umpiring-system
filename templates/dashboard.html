@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block page_title %}<span class="project-title"><span class="project-title-main">THIRDEYE</span><span class="project-title-sub">Smart Cricket Umpiring & Analytics System</span></span>{% endblock %}
+{% block content %}
+<section class="dashboard-grid">
+    {% set cards = [
+        ("Total Videos Analyzed", stats.total, "bi-camera-video", "trend-up"),
+        ("LBW Predictions", stats.lbw, "bi-bullseye", "trend-steady"),
+        ("Boundary Predictions", stats.boundary, "bi-broadcast-pin", "trend-up"),
+        ("Heat Maps Generated", stats.heatmap, "bi-grid-3x3-gap", "trend-steady"),
+        ("Active Users", active_users, "bi-people", "trend-up")
+    ] %}
+    {% for label, value, icon, trend in cards %}
+    <article class="metric-card animated-stat">
+        <div class="metric-icon"><i class="bi {{ icon }}"></i></div>
+        <span>{{ label }}</span>
+        <strong data-count="{{ value }}">{{ value }}</strong>
+        <small class="{{ trend }}">Live workspace</small>
+    </article>
+    {% endfor %}
+</section>
+
+<section class="content-grid two-col">
+    <article class="panel">
+        <div class="panel-head">
+            <div>
+                <p class="eyebrow">AI Analytics</p>
+                <h2>Prediction Volume</h2>
+            </div>
+        </div>
+        <canvas id="analysisChart" height="130" data-lbw="{{ stats.lbw }}" data-boundary="{{ stats.boundary }}" data-heatmap="{{ stats.heatmap }}"></canvas>
+    </article>
+
+    <article class="panel ai-panel">
+        <p class="eyebrow">Future Expansion</p>
+        <h2>AI Umpire Intelligence Layer</h2>
+        <p>Planned modules can combine ball tracking, player pose estimation, pitch maps, DRS-style review history, and match context scoring.</p>
+        <div class="ai-stack">
+            <span>Trajectory Fusion</span>
+            <span>Pose Analytics</span>
+            <span>DRS Review Assist</span>
+            <span>Predictive Match Insights</span>
+        </div>
+    </article>
+</section>
+
+<section class="content-grid three-col module-grid">
+    <a class="module-card" href="/lbw"><i class="bi bi-bullseye"></i><h3>LBW Prediction</h3><p>Upload match video, analyze ball trajectory, and return OUT or NOT OUT with confidence.</p></a>
+    <a class="module-card" href="/boundary"><i class="bi bi-broadcast-pin"></i><h3>Boundary Prediction</h3><p>Estimate distance, detect boundary result, and classify the attacking shot type.</p></a>
+    <a class="module-card" href="/heatmap"><i class="bi bi-grid-3x3-gap"></i><h3>Pitch Heat Map</h3><p>Generate pitch visualization and review ball impact locations interactively.</p></a>
+</section>
+{% endblock %}

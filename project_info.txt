@@ -1,0 +1,581 @@
+THIRDEYE AI CRICKET ANALYSIS PROJECT INFORMATION
+================================================
+
+Project Name
+------------
+ThirdEye AI Cricket Analysis
+
+Project Purpose
+---------------
+ThirdEye AI Cricket Analysis is a web-based cricket video analysis project. It allows
+users to upload cricket videos and generate AI-assisted results for:
+
+1. LBW analysis
+2. Boundary prediction
+3. Pitch heatmap / bowling length analysis
+4. Ball speed estimation
+5. Pitch type and pace type classification
+6. Processed video, heatmap, animation, and report generation
+
+The project is designed for cricket practice and analysis. It is not an official
+umpiring system.
+
+
+Technology Stack / Tools Used
+-----------------------------
+Programming Language:
+- Python
+
+Backend Framework:
+- Flask 3.1.0
+
+Computer Vision:
+- OpenCV 4.13.0.92
+
+Deep Learning / Object Detection:
+- Ultralytics YOLO
+- PyTorch
+- TorchVision
+
+Data Processing:
+- NumPy
+
+Visualization:
+- Matplotlib
+
+Report Generation:
+- ReportLab
+
+Database:
+- SQLite by default, using thirdeye.db
+- PostgreSQL is also supported if DATABASE_URL starts with postgresql:// or postgres://
+
+Frontend:
+- HTML templates rendered by Flask
+- Static CSS, JavaScript, uploaded videos, generated videos, heatmaps, and reports
+
+
+Machine Learning or Deep Learning
+---------------------------------
+This project uses both traditional computer vision and deep learning.
+
+Deep Learning:
+- YOLOv8 object detection model is used to detect cricket objects such as ball,
+  bat, and batsman.
+- The trained YOLO model is stored at:
+  models/best.pt
+
+Traditional Computer Vision:
+- OpenCV is used for fast ball tracking.
+- The OpenCV tracker detects red/pink/white ball candidates using HSV color
+  masking, contour detection, circularity checking, and region filtering.
+
+Rule-Based / Mathematical Prediction:
+- LBW, boundary result, speed, pitch type, and heatmap outputs are calculated
+  using tracked ball points, geometry, thresholds, and cricket logic.
+
+
+Models Used
+-----------
+1. YOLOv8n Base Model
+   - Base model used for training: yolov8n.pt
+   - YOLOv8n means YOLO version 8 nano model.
+   - It is a lightweight deep learning object detection model.
+
+2. Trained Custom YOLO Model
+   - Final deployed model: models/best.pt
+   - Model size: 6,250,090 bytes, about 5.96 MB
+   - Trained for cricket object detection.
+
+3. OpenCV Fast Tracker
+   - Used by default unless THIRDEYE_USE_YOLO=1 is enabled.
+   - It is not a trained ML model. It is a traditional image-processing tracker.
+
+4. Trajectory Prediction Model
+   - Uses NumPy polynomial fitting.
+   - It predicts the future ball path from recent tracked points.
+   - It uses a simple linear fit, not a neural network.
+
+
+Dataset Used
+------------
+Dataset Folder:
+- datasets2
+
+Dataset YAML File:
+- datasets2/thirdeye_data.yaml
+
+Dataset Type:
+- Image object detection dataset in YOLO format.
+- Each image has a matching label file.
+- Labels contain object class and bounding box coordinates.
+
+Dataset Classes:
+- Class 0: ball
+- Class 1: bat
+- Class 2: batsman
+
+Dataset Split:
+- Training images: 8,865
+- Training labels: 8,865
+- Validation images: 386
+- Validation labels: 386
+- Test images: 382
+- Test labels: 382
+
+Total images:
+- 9,633
+
+Total label files:
+- 9,633
+
+Dataset total file count:
+- 19,273 files
+
+Dataset size:
+- 775,126,778 bytes
+- About 739.22 MB
+
+Dataset source information:
+- The dataset YAML references a Roboflow cricket ball dataset.
+- Roboflow project URL from datasets2/data.yaml:
+  https://universe.roboflow.com/anush-kumar/cricket-balls-l1us5-utvyz/dataset/1
+
+
+Training Configuration
+----------------------
+Training script:
+- train_yolo.py
+
+Training data file:
+- datasets2/thirdeye_data.yaml
+
+Base model:
+- yolov8n.pt
+
+Training run folder:
+- runs/detect/runs/detect/thirdeye_datasets2
+
+Epochs:
+- 20
+
+Image size:
+- 640
+
+Batch size:
+- 4
+
+Device:
+- CUDA GPU device 0 was used in the saved training configuration.
+
+Optimizer:
+- Auto optimizer selected by Ultralytics.
+
+Augmentation / Training settings included:
+- Mosaic augmentation
+- Horizontal flip
+- HSV color augmentation
+- Scale and translate augmentation
+- Auto augment
+- Erasing augmentation
+
+
+Accuracy and Metrics
+--------------------
+Object detection projects usually do not use simple classification accuracy.
+YOLO reports detection metrics such as precision, recall, mAP50, and mAP50-95.
+
+Latest saved training result from:
+- runs/detect/runs/detect/thirdeye_datasets2/results.csv
+
+Final visible epoch:
+- Epoch: 20
+
+Final Metrics:
+- Precision: 0.90426 = 90.43%
+- Recall: 0.83359 = 83.36%
+- mAP50: 0.87493 = 87.49%
+- mAP50-95: 0.57857 = 57.86%
+
+Simple project accuracy statement:
+- The YOLO object detection accuracy-like score is about 87.49% using mAP50.
+
+Important Note:
+- This 87.49% value is the YOLO detection performance on the validation data.
+- It measures how well the model detects and localizes ball, bat, and batsman.
+- It is not the same as official LBW decision accuracy or boundary result accuracy.
+- LBW and boundary predictions are calculated using tracked points and rules, so
+  they need a separate manually labeled cricket video test set to measure final
+  decision accuracy.
+
+
+Metrics Used in the Project
+---------------------------
+1. Precision
+   Precision tells how many model detections were correct.
+
+   Formula:
+   Precision = True Positives / (True Positives + False Positives)
+
+   Project result:
+   Precision = 0.90426 = 90.43%
+
+   Meaning:
+   Out of all objects predicted by the YOLO model, about 90.43% were correct.
+
+2. Recall
+   Recall tells how many real objects were successfully detected by the model.
+
+   Formula:
+   Recall = True Positives / (True Positives + False Negatives)
+
+   Project result:
+   Recall = 0.83359 = 83.36%
+
+   Meaning:
+   Out of all actual labeled objects, about 83.36% were found by the YOLO model.
+
+3. mAP50
+   mAP50 means mean Average Precision at 50% IoU.
+
+   Formula idea:
+   mAP50 = mean Average Precision across all classes at IoU threshold 0.50
+
+   Project result:
+   mAP50 = 0.87493 = 87.49%
+
+   Meaning:
+   The predicted bounding box is counted as correct when it overlaps the real
+   bounding box by at least 50% IoU.
+
+4. mAP50-95
+   mAP50-95 is a stricter object detection metric.
+
+   Formula idea:
+   mAP50-95 = mean Average Precision averaged over IoU thresholds from 0.50 to 0.95
+
+   Project result:
+   mAP50-95 = 0.57857 = 57.86%
+
+   Meaning:
+   This checks detection quality at multiple overlap levels and is stricter than
+   mAP50.
+
+5. IoU
+   IoU means Intersection over Union.
+
+   Formula:
+   IoU = Area of overlap between predicted box and real box / Area of union of both boxes
+
+   Example:
+   If IoU is 0.50 or higher, the detection can be counted as correct for mAP50.
+
+
+Real-Time Prediction and Calculation
+------------------------------------
+The project processes uploaded cricket videos frame by frame.
+
+Default analysis behavior:
+- The app reads video using OpenCV VideoCapture.
+- It analyzes every 4th frame by default.
+- Default maximum analysis time is 12 seconds.
+- If the frame is wider than 960 pixels, output video is resized.
+
+Main real-time processing function:
+- utils/video_processor.py -> process_video()
+
+Ball Detection:
+1. OpenCV tracker first tries to detect the cricket ball.
+2. It selects the central playing region of the frame.
+3. It converts the frame to HSV color format.
+4. It creates masks for red/pink and white balls.
+5. It finds contours in the mask.
+6. It checks contour area, radius, circularity, and location.
+7. The best circular ball-like object is selected.
+8. If OpenCV does not detect the ball and YOLO is enabled, YOLO is used.
+
+YOLO Detection:
+- YOLO detector is available through utils/yolo_detector.py.
+- It loads models/best.pt.
+- Detection confidence threshold is 0.25 by default.
+- YOLO image size is 320 by default in the app.
+- It returns class name, confidence, bounding box, center point, and radius.
+
+YOLO confidence:
+- Confidence is the model's confidence for a single detected object.
+- Example: Ball 0.82 means YOLO is 82% confident for that detected ball box.
+- Confidence is not the same as total project accuracy.
+
+
+Ball Speed Calculation
+----------------------
+Ball speed is estimated from movement between tracked ball points.
+
+Formula used:
+dist_px = sqrt((x2 - x1)^2 + (y2 - y1)^2)
+px_per_frame = dist_px / frame_gap
+speed_kmh = px_per_frame * fps * METERS_PER_PIXEL * 3.6
+
+Project constant:
+- METERS_PER_PIXEL = 0.032 by default
+
+The project filters unrealistic speeds and then calibrates the result into a
+display range.
+
+Display speed range:
+- Minimum displayed speed: 130 km/h
+- Maximum displayed speed: 155 km/h
+
+Pace classification:
+- Speed less than 85 km/h: Spin / Slow
+- Speed less than 115 km/h: Medium Pace
+- Speed 115 km/h or more: Fast
+
+
+Trajectory Prediction Calculation
+---------------------------------
+Trajectory prediction is used mainly for LBW analysis.
+
+Function:
+- utils/trajectory.py -> predict_trajectory()
+
+How it works:
+1. The system needs at least 5 ball points.
+2. It uses the latest 15 tracked points.
+3. It separates x coordinates and y coordinates.
+4. It fits a linear polynomial using NumPy polyfit.
+5. It predicts future x and y positions for the next 35 steps.
+
+Formula idea:
+x_future = last_x + step * x_slope
+y_future = last_y + step * y_slope
+
+If vertical movement is too small, y_step is forced to 8 so that the predicted
+path continues forward/downward.
+
+
+LBW Calculation
+---------------
+LBW result is calculated using tracked ball points and predicted path.
+
+Function:
+- utils/video_processor.py -> lbw_decision()
+
+Minimum data required:
+- At least 8 tracked points are preferred.
+- If there are not enough points, result is NOT ENOUGH DATA.
+
+LBW checks:
+1. Pitching line
+   - Checks whether the ball path is within the central line region.
+
+2. Impact
+   - Checks whether late ball points or predicted impact are inside the pad zone.
+
+3. Wicket
+   - Checks whether the predicted path intersects the stump/wicket zone.
+
+Decision rule:
+OUT if:
+- pitching is in line
+- impact is found/in line
+- predicted path is hitting wicket
+
+Otherwise:
+- NOT OUT
+
+LBW output fields:
+- Pitching
+- Impact
+- Wicket
+- Final decision
+- Predicted path
+
+
+Boundary Prediction Calculation
+-------------------------------
+Boundary prediction estimates how far the ball may travel.
+
+Function:
+- utils/video_processor.py -> boundary_prediction()
+
+Formula:
+travel_px = sqrt((x2 - x1)^2 + (y2 - y1)^2)
+estimated_distance = (travel_px / 1000) * ground_size + speed * 0.45
+
+Inputs:
+- tracked ball points
+- fps
+- ground size in meters
+- estimated ball speed
+
+Boundary result logic:
+- estimated_distance >= ground_size:
+  SIX / Boundary Clearing Shot
+
+- estimated_distance >= ground_size * 0.75:
+  FOUR
+
+- estimated_distance >= ground_size * 0.45:
+  THREE / TWO
+
+- estimated_distance >= ground_size * 0.20:
+  SINGLE / TWO
+
+- otherwise:
+  DOT BALL / POSSIBLE OUT
+
+
+Pitch Heatmap Calculation
+-------------------------
+Pitch heatmap is generated from detected ball/pitch points.
+
+How it works:
+1. The system collects ball points from video frames.
+2. It reduces the points to delivery points.
+3. For heatmap mode, it expects up to 6 deliveries.
+4. It maps the points onto a drawn cricket pitch.
+5. It summarizes pitch zones.
+6. It creates a heatmap image and pitch animation.
+
+Pitch zones include:
+- Bouncer
+- Short
+- Good
+- Full
+- Yorker / Slot
+- Full Toss
+
+
+Database Information
+--------------------
+Database module:
+- utils/database.py
+
+Default database:
+- SQLite
+
+Default database file:
+- thirdeye.db
+
+Optional database:
+- PostgreSQL
+
+PostgreSQL activation:
+- Set DATABASE_URL to a value starting with postgresql:// or postgres://
+
+Main database tables:
+
+1. users
+   Stores user accounts and profile data.
+
+   Main columns:
+   - id
+   - name
+   - email
+   - password_hash
+   - role
+   - created_at
+   - first_name
+   - last_name
+   - age
+   - address
+   - pincode
+   - gender
+   - profile_image
+
+2. analysis_history
+   Stores analysis results.
+
+   Main columns:
+   - id
+   - user_id
+   - module
+   - input_type
+   - decision
+   - ball_speed
+   - pace_type
+   - pitch_type
+   - estimated_distance
+   - detector_used
+   - processed_video
+   - heatmap
+   - report_text
+   - created_at
+
+
+Project Workflow
+----------------
+1. User registers or logs in.
+2. User opens LBW, Boundary, or Heatmap module.
+3. User uploads cricket video.
+4. Flask saves the uploaded video in static/uploads.
+5. process_video() reads the video frame by frame.
+6. Ball is detected using OpenCV tracker or YOLO if enabled.
+7. Ball points are stored and drawn on processed video.
+8. Speed, pitch type, and pace type are calculated.
+9. Depending on module:
+   - LBW decision is calculated.
+   - Boundary distance/result is calculated.
+   - Pitch heatmap and animation are generated.
+10. Results are saved in database analysis_history table.
+11. User can view result, history, text report, and PDF report.
+
+
+Generated Outputs
+-----------------
+The project can generate:
+- Processed video
+- Pitch heatmap image
+- LBW animation
+- Boundary animation
+- Pitch animation
+- Text report
+- PDF report
+- User analysis history
+
+Output folder:
+- static/outputs
+
+Upload folder:
+- static/uploads
+
+
+Final Project Summary
+---------------------
+ThirdEye AI Cricket Analysis is a Python Flask web application that combines
+deep learning, computer vision, mathematical trajectory prediction, and cricket
+rule-based logic.
+
+The deep learning part uses YOLOv8 to detect cricket objects:
+- ball
+- bat
+- batsman
+
+The traditional computer vision part uses OpenCV for fast ball tracking.
+
+The prediction part uses geometry and formulas to estimate:
+- ball speed
+- pitch type
+- bowling pace
+- LBW decision
+- boundary result
+- pitch heatmap
+
+The database stores users and their analysis history using SQLite by default.
+
+Current YOLO model performance:
+- Precision: 90.43%
+- Recall: 83.36%
+- mAP50: 87.49%
+- mAP50-95: 57.86%
+
+Best simple accuracy statement:
+- The project's YOLO object detection accuracy-like score is 87.49% mAP50.
+
+Limitation:
+- The final LBW and boundary decisions do not currently have a separate measured
+  decision accuracy because there is no manually labeled video-result test set in
+  the project. To calculate final decision accuracy, each test video would need
+  a correct human-labeled result, then predicted results would be compared with
+  those ground-truth results.

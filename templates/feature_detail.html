@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block page_title %}{{ feature.name }}{% endblock %}
+{% block content %}
+<section class="detail-layout">
+    <article class="detail-hero panel">
+        <p class="eyebrow">{{ category }}</p>
+        <h2>{{ feature.name }}</h2>
+        <p>{{ feature.summary }}</p>
+        <div class="form-actions">
+            <a class="btn btn-outline-thirdeye" href="{{ back_url }}"><i class="bi bi-arrow-left"></i> Back</a>
+            {% if feature.online_url %}
+            <a class="btn btn-primary-thirdeye" href="{{ feature.online_url }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Online Rules</a>
+            {% endif %}
+            {% if feature.video_url %}
+            <a class="btn btn-outline-thirdeye" href="{{ feature.video_url }}" target="_blank" rel="noopener"><i class="bi bi-play-circle"></i> Video Reference</a>
+            {% endif %}
+        </div>
+    </article>
+
+    {% if feature.image %}
+    <article class="image-card detail-image">
+        <img src="https://images.unsplash.com/{{ feature.image }}?auto=format&fit=crop&w=1100&q=80" alt="{{ feature.name }}" onerror="this.src='https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=1100&q=80'">
+    </article>
+    {% endif %}
+</section>
+
+<section class="content-grid two-col">
+    <article class="panel">
+        <h2>Key Techniques</h2>
+        <ul class="detail-list">
+            {% for point in feature.points %}
+            <li>{{ point }}</li>
+            {% endfor %}
+        </ul>
+    </article>
+    <article class="panel">
+        {% if feature.drills %}
+        <h2>Practice Drills</h2>
+        <ul class="detail-list">
+            {% for drill in feature.drills %}
+            <li>{{ drill }}</li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <h2>Umpire Focus</h2>
+        <p>{{ feature.umpire }}</p>
+        {% endif %}
+    </article>
+</section>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block page_title %}LBW Prediction{% endblock %}
+{% block content %}
+<section class="content-grid two-col">
+    <article class="panel">
+        <p class="eyebrow">Upload Match Video</p>
+        <h2>Decision Review Workflow</h2>
+        {% if error %}<p class="error" data-alert-message="{{ error }}">{{ error }}</p>{% endif %}
+        <form method="POST" enctype="multipart/form-data" class="modern-form">
+            <label>Input Type</label>
+            <select class="form-select" data-live-select>
+                <option>Recorded Video</option>
+                <option value="/live">Live Camera</option>
+            </select>
+            <label>Upload Match Video</label>
+            <input class="form-control" type="file" name="video" accept="video/*" required data-cricket-video>
+            <div class="form-actions">
+                <button class="btn btn-primary-thirdeye" type="submit"><i class="bi bi-cpu"></i> Analyze Button</button>
+                <a class="btn btn-outline-thirdeye" href="/live"><i class="bi bi-camera-video"></i> Open Live Camera</a>
+            </div>
+        </form>
+    </article>
+
+    <article class="panel">
+        <p class="eyebrow">Ball Trajectory</p>
+        <h2>Decision Result Preview</h2>
+        <div class="trajectory-visual">
+            <span class="stump stump-one"></span><span class="stump stump-two"></span><span class="stump stump-three"></span>
+            <span class="ball-path"></span><span class="cricket-ball"></span>
+        </div>
+        <div class="decision-strip">
+            <div><span>Decision Result</span><strong>OUT / NOT OUT</strong></div>
+            <div><span>Confidence Percentage</span><strong>92%</strong></div>
+        </div>
+    </article>
+</section>
+{% endblock %}

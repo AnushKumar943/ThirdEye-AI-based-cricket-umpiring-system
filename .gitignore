@@ -1,0 +1,39 @@
+# Datasets
+datasets/
+datasets2/
+
+# Generated outputs
+static/outputs/
+static/reports/
+
+# Training archives & notebooks output
+*.zip
+
+# Virtual environments
+venv/
+env/
+__pycache__/
+
+# Model weights
+*.pt
+*.onnx
+*.h5
+*.pth
+*.weights
+
+# Videos
+videos/
+*.webm
+*.mp4
+*.avi
+
+# Runs / training artifacts
+runs/
+
+# Logs and databases
+*.log
+*.db
+
+# OS/editor junk
+.DS_Store
+Thumbs.db

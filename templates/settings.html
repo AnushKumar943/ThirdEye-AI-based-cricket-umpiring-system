@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block page_title %}Settings{% endblock %}
+{% block content %}
+<section class="content-grid two-col">
+    <article class="panel">
+        <p class="eyebrow">Appearance</p>
+        <h2>Theme Settings</h2>
+        <div class="settings-control">
+            <div>
+                <strong>Dark Cricket Theme</strong>
+                <span>Switch between formal light mode and stadium-style dark mode.</span>
+            </div>
+            <label class="switch">
+                <input type="checkbox" data-theme-toggle>
+                <span></span>
+            </label>
+        </div>
+    </article>
+
+    <article class="panel">
+        <p class="eyebrow">Match Tools</p>
+        <h2>Scoreboard Preferences</h2>
+        <div class="settings-control">
+            <div><strong>Manual Scoring</strong><span>Allow users to enter ball-by-ball score.</span></div>
+            <label class="switch"><input type="checkbox" data-setting-toggle="manualScoring"><span></span></label>
+        </div>
+        <div class="settings-control mt-3">
+            <div><strong>Scorecard PDF</strong><span>Enable scorecard downloads.</span></div>
+            <label class="switch"><input type="checkbox" data-setting-toggle="pdfDownloads"><span></span></label>
+        </div>
+        <div class="settings-control mt-3">
+            <div><strong>Saved Matches</strong><span>Keep match summary in browser storage.</span></div>
+            <label class="switch"><input type="checkbox" data-setting-toggle="saveMatches"><span></span></label>
+        </div>
+    </article>
+</section>
+
+<section class="content-grid two-col">
+    <article class="panel">
+        <p class="eyebrow">Analysis</p>
+        <h2>Video Analysis Settings</h2>
+        <div class="settings-control">
+            <div><strong>Cricket Video Check</strong><span>Validate uploaded videos before analysis.</span></div>
+            <label class="switch"><input type="checkbox" data-setting-toggle="cricketVideoCheck"><span></span></label>
+        </div>
+        <div class="settings-control mt-3">
+            <div><strong>Live Camera</strong><span>Enable live camera analysis navigation.</span></div>
+            <label class="switch"><input type="checkbox" data-setting-toggle="liveCamera"><span></span></label>
+        </div>
+        <div class="settings-control mt-3">
+            <div><strong>Report Downloads</strong><span>Enable PDF and text report download buttons.</span></div>
+            <label class="switch"><input type="checkbox" data-setting-toggle="reportDownloads"><span></span></label>
+        </div>
+    </article>
+
+    <article class="panel ai-panel">
+        <p class="eyebrow">THIRDEYE</p>
+        <h2>Workspace Ready</h2>
+        <p>Settings are saved in your browser and applied instantly across dashboard, scorecards, profile, and analysis pages.</p>
+    </article>
+</section>
+{% endblock %}

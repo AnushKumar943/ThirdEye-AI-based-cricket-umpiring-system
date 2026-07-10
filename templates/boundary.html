@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block page_title %}Boundary Prediction{% endblock %}
+{% block content %}
+<section class="content-grid two-col">
+    <article class="panel">
+        <p class="eyebrow">Upload Video</p>
+        <h2>Boundary Detection Result</h2>
+        {% if error %}<p class="error" data-alert-message="{{ error }}">{{ error }}</p>{% endif %}
+        <form method="POST" enctype="multipart/form-data" class="modern-form">
+            <label>Ground Size in meters</label>
+            <input class="form-control" type="number" name="ground_size" value="70" min="30" max="120">
+            <label>Input Type</label>
+            <select class="form-select" data-live-select>
+                <option>Recorded Video</option>
+                <option value="/live">Live Camera</option>
+            </select>
+            <label>Upload Video</label>
+            <input class="form-control" type="file" name="video" accept="video/*" required data-cricket-video>
+            <div class="form-actions">
+                <button class="btn btn-primary-thirdeye" type="submit"><i class="bi bi-radar"></i> Predict Boundary</button>
+                <a class="btn btn-outline-thirdeye" href="/live"><i class="bi bi-camera-video"></i> Open Live Camera</a>
+            </div>
+        </form>
+    </article>
+    <article class="panel">
+        <p class="eyebrow">Sports Analytics</p>
+        <h2>Distance Prediction</h2>
+        <canvas id="boundaryChart" height="150"></canvas>
+        <div class="decision-strip">
+            <div><span>Boundary Detection Result</span><strong>Four / Six / Fielded</strong></div>
+            <div><span>Shot Type</span><strong>Lofted Drive</strong></div>
+        </div>
+    </article>
+</section>
+{% endblock %}

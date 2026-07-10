@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="auth-page">
+    <div class="auth-visual">
+        <img class="auth-logo" src="{{ url_for('static', filename='images/thirdeye-logo-transparent.png') }}" alt="ThirdEye logo">
+        <h1>Create your cricket analysis workspace</h1>
+        <p>Save analysis history, review reports, and manage cricket AI tools from a responsive dashboard.</p>
+    </div>
+    <form method="POST" class="auth-card">
+        <p class="eyebrow">New Account</p>
+        <h2>Create Account</h2>
+        {% if error %}<p class="error">{{ error }}</p>{% endif %}
+        <label>Name</label>
+        <input class="form-control" type="text" name="name" required>
+        <label>Email</label>
+        <input class="form-control" type="email" name="email" required>
+        <label>Password</label>
+        <input class="form-control" type="password" name="password" required>
+        <button class="btn btn-primary-thirdeye w-100" type="submit">Register</button>
+        <p class="muted">Already have account? <a href="/login">Login</a></p>
+    </form>
+</section>
+{% endblock %}

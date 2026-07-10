@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block page_title %}Cricket Rules{% endblock %}
+{% block content %}
+<section class="content-grid three-col">
+    {% for slug, rule in rules.items() %}
+    <a class="info-card feature-link" href="{{ url_for('rule_detail', slug=slug) }}">
+        <i class="bi bi-book"></i>
+        <h3>{{ rule.name }}</h3>
+        <p>{{ rule.summary }}</p>
+        <span class="read-more">View detailed rule guide</span>
+    </a>
+    {% endfor %}
+</section>
+{% endblock %}

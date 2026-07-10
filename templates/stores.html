@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block page_title %}Nearby Cricket Stores{% endblock %}
+{% block content %}
+{% set location = ((profile.address or '') ~ ' ' ~ (profile.pincode or '')).strip() or 'cricket stores near me' %}
+<section class="content-grid two-col">
+    <article class="panel">
+        <p class="eyebrow">Profile Based Search</p>
+        <h2>Nearby Sports Stores</h2>
+        <div class="search-row">
+            <input id="storeSearch" class="form-control" value="cricket stores near {{ location }}">
+            <button class="btn btn-primary-thirdeye" type="button" data-map-search="storeSearch" data-map-target="storeMap">Search</button>
+        </div>
+        <iframe id="storeMap" class="map-frame" src="https://www.google.com/maps?q=cricket%20stores%20near%20{{ location|urlencode }}&output=embed" loading="lazy"></iframe>
+    </article>
+    <article class="panel ai-panel">
+        <p class="eyebrow">Location Source</p>
+        <h2>{{ profile.address or "Add your address in User Profile" }}</h2>
+        <p>Pincode: {{ profile.pincode or "Not added" }}</p>
+        <a class="btn btn-light" href="/profile">Edit Profile Location</a>
+    </article>
+</section>
+
+<section class="content-grid three-col">
+    {% for store in [
+        {
+            "name": "Pro Cricket Gear",
+            "distance": "Nearest match from your pincode",
+            "contact": "+91 98765 43210",
+            "image": "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=900&q=80",
+            "bat": "MRF English Willow, 1180g, 9 grains - Rs 8,500",
+            "ball": "SG Test leather ball, 156g, cork core - Rs 650",
+            "kit": "SS full kit, pads/gloves/helmet/bag - Rs 12,000"
+        },
+        {
+            "name": "Boundary Sports Hub",
+            "distance": "Popular cricket equipment store",
+            "contact": "+91 99887 66554",
+            "image": "https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=900&q=80",
+            "bat": "SG Kashmir Willow, 1150g, cane handle - Rs 3,200",
+            "ball": "Cosco practice ball, synthetic, 145g - Rs 180",
+            "kit": "GM training kit, lightweight pads and gloves - Rs 7,500"
+        },
+        {
+            "name": "Elite Willow Store",
+            "distance": "Specialist bat and kit fitting",
+            "contact": "+91 91234 56780",
+            "image": "https://images.unsplash.com/photo-1624958450860-0419cc1c15f7?auto=format&fit=crop&w=900&q=80",
+            "bat": "Kookaburra English Willow, 1160g, oval handle - Rs 10,500",
+            "ball": "Duke red leather ball, hand stitched - Rs 900",
+            "kit": "Adidas pro kit, helmet/guards/bag - Rs 15,000"
+        }
+    ] %}
+    <article class="store-card">
+        <img src="{{ store.image }}" alt="{{ store.name }}" onerror="this.src='https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=900&q=80'">
+        <div>
+            <a class="store-title" href="https://www.google.com/search?q={{ (store.name ~ ' cricket store near ' ~ location)|urlencode }}" target="_blank" rel="noopener">{{ store.name }}</a>
+            <span>{{ store.distance }}</span>
+            <p>{{ store.contact }}</p>
+            <ul>
+                <li><b>Bat:</b> {{ store.bat }}</li>
+                <li><b>Ball:</b> {{ store.ball }}</li>
+                <li><b>Kit:</b> {{ store.kit }}</li>
+            </ul>
+        </div>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}

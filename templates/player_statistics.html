@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block page_title %}Player Statistics{% endblock %}
+{% block content %}
+<section class="content-grid two-col">
+    <article class="panel"><h2>Batting Stats</h2><canvas id="playerBattingChart" height="150"></canvas></article>
+    <article class="panel"><h2>Bowling Stats</h2><canvas id="playerBowlingChart" height="150"></canvas></article>
+</section>
+<section class="dashboard-grid mt-4">
+    <article class="metric-card"><span>Strike Rate</span><strong>142.6</strong><small>Last 10 innings</small></article>
+    <article class="metric-card"><span>Economy Rate</span><strong>7.4</strong><small>Powerplay adjusted</small></article>
+    <article class="metric-card"><span>Analyses</span><strong>{{ stats.total }}</strong><small>Saved reports</small></article>
+</section>
+{% endblock %}

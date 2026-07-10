@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block page_title %}User Profile{% endblock %}
+{% block content %}
+<section class="profile-layout">
+    <article class="profile-hero panel">
+        <div class="profile-avatar">
+            {% if profile.profile_image %}
+            <img src="{{ url_for('static', filename=profile.profile_image) }}" alt="User profile image">
+            {% else %}
+            <span>{{ (profile.first_name or session.user_name or "U")[0] }}</span>
+            {% endif %}
+        </div>
+        <div>
+            <p class="eyebrow">Account Workspace</p>
+            <h2>User Profile</h2>
+            <p>{{ session.user_email }}</p>
+        </div>
+    </article>
+
+    <article class="panel profile-stats">
+        <div><span>Total Analysis</span><strong>{{ stats.total }}</strong></div>
+        <div><span>LBW Reports</span><strong>{{ stats.lbw }}</strong></div>
+        <div><span>Boundary Reports</span><strong>{{ stats.boundary }}</strong></div>
+        <div><span>Pitch Heatmaps</span><strong>{{ stats.heatmap }}</strong></div>
+    </article>
+</section>
+
+<section class="panel mt-4">
+    <div class="panel-head compact-head">
+        <div>
+            <p class="eyebrow">Personal Information</p>
+            <h2>Edit User Details</h2>
+        </div>
+        <button class="btn btn-outline-thirdeye btn-sm" type="button" data-profile-edit>Edit</button>
+    </div>
+
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+    <form method="POST" enctype="multipart/form-data" class="profile-form" data-profile-form>
+        <label>First Name<input class="form-control" name="first_name" value="{{ profile.first_name or '' }}" disabled></label>
+        <label>Last Name<input class="form-control" name="last_name" value="{{ profile.last_name or '' }}" disabled></label>
+        <label>Age<input class="form-control" name="age" type="number" min="1" max="120" value="{{ profile.age or '' }}" disabled></label>
+        <label>Gender
+            <select class="form-select" name="gender" disabled>
+                {% for gender in ["", "Male", "Female", "Other", "Prefer not to say"] %}
+                <option value="{{ gender }}" {{ "selected" if profile.gender == gender }}>{{ gender or "Select gender" }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label class="wide">Address<textarea class="form-control" name="address" rows="3" disabled>{{ profile.address or '' }}</textarea></label>
+        <label>Pincode<input class="form-control" name="pincode" value="{{ profile.pincode or '' }}" disabled></label>
+        <label>Profile Image<input class="form-control" name="profile_image" type="file" accept="image/*" disabled></label>
+        <div class="form-actions wide">
+            <button class="btn btn-primary-thirdeye" type="submit" disabled data-profile-save>Save Profile</button>
+            <a href="/logout" class="btn btn-outline-thirdeye">Logout</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

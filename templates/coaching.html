@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block page_title %}Nearby Coaching Centers{% endblock %}
+{% block content %}
+{% set location = ((profile.address or '') ~ ' ' ~ (profile.pincode or '')).strip() or 'cricket coaching centers near me' %}
+<section class="panel mb-4">
+    <p class="eyebrow">Profile Based Search</p>
+    <h2>Find Coaching Centers</h2>
+    <div class="search-row">
+        <input id="coachingSearch" class="form-control" value="cricket coaching centers near {{ location }}">
+        <button class="btn btn-primary-thirdeye" type="button" data-map-search="coachingSearch" data-map-target="coachingMap">Search</button>
+    </div>
+</section>
+<section class="panel mb-4">
+    <iframe id="coachingMap" class="map-frame mt-0" src="https://www.google.com/maps?q=cricket%20coaching%20centers%20near%20{{ location|urlencode }}&output=embed" loading="lazy"></iframe>
+</section>
+<section class="content-grid three-col">
+    {% for academy in [
+        ("Third Man Cricket Academy", "Coach Arjun Mehta", "6:00 AM - 8:00 AM, 5:00 PM - 7:00 PM", "MG Road Sports Complex", "4.8", "+91 90123 45678"),
+        ("Powerplay Coaching Center", "Coach Sameer Rao", "7:00 AM - 9:00 AM, Weekend match sessions", "Central Stadium Annex", "4.6", "+91 90909 80808"),
+        ("Elite Pace Lab", "Coach Nikhil Verma", "Fast bowling batch 4:30 PM - 6:30 PM", "Greenfield Nets Arena", "4.7", "+91 98700 12012")
+    ] %}
+    <a class="info-card feature-link" href="https://www.google.com/search?q={{ (academy[0] ~ ' near ' ~ location)|urlencode }}" target="_blank" rel="noopener">
+        <i class="bi bi-award"></i>
+        <h3>{{ academy[0] }}</h3>
+        <p><b>Coach:</b> {{ academy[1] }}</p>
+        <p><b>Timing:</b> {{ academy[2] }}</p>
+        <p><b>Address:</b> {{ academy[3] }}</p>
+        <strong>Rating {{ academy[4] }}</strong>
+        <span class="read-more">{{ academy[5] }}</span>
+    </a>
+    {% endfor %}
+</section>
+{% endblock %}

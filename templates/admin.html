@@ -1,0 +1,94 @@
+<!-- templates/admin.html -->
+
+{% extends "base.html" %}
+
+{% block content %}
+<section class="container">
+    <h1 class="center">ThirdEye Admin Dashboard</h1>
+    <p class="center muted">Monitor users and all cricket analysis reports.</p>
+
+    <div class="stats">
+        <div class="stat">
+            <h2>{{ stats.users }}</h2>
+            <p>Total Users</p>
+        </div>
+
+        <div class="stat">
+            <h2>{{ stats.analyses }}</h2>
+            <p>Total Analysis</p>
+        </div>
+
+        <div class="stat">
+            <h2>{{ stats.lbw }}</h2>
+            <p>LBW</p>
+        </div>
+
+        <div class="stat">
+            <h2>{{ stats.boundary }}</h2>
+            <p>Boundary</p>
+        </div>
+
+        <div class="stat">
+            <h2>{{ stats.heatmap }}</h2>
+            <p>Heatmap</p>
+        </div>
+    </div>
+
+    <div class="result-card">
+        <h2>Admin Login Details</h2>
+        <p><b>Email:</b> admin@thirdeye.com</p>
+        <p><b>Password:</b> admin123</p>
+        <p class="muted">Change this later before final submission.</p>
+    </div>
+
+    <h2>All Reports</h2>
+
+    {% if rows|length == 0 %}
+
+        <div class="result-card">
+            <p>No analysis reports found.</p>
+        </div>
+
+    {% else %}
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>User</th>
+                        <th>Email</th>
+                        <th>Module</th>
+                        <th>Decision</th>
+                        <th>Speed</th>
+                        <th>Pace</th>
+                        <th>Detector</th>
+                        <th>Report</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for row in rows %}
+                    <tr>
+                        <td>{{ row.created_at }}</td>
+                        <td>{{ row.name or "-" }}</td>
+                        <td>{{ row.email or "-" }}</td>
+                        <td>{{ row.module }}</td>
+                        <td>{{ row.decision or "-" }}</td>
+                        <td>{{ row.ball_speed or "-" }} km/h</td>
+                        <td>{{ row.pace_type or "-" }}</td>
+                        <td>{{ row.detector_used or "-" }}</td>
+
+                        <td>
+                            <a href="/report/{{ row.id }}">View</a> |
+                            <a href="/download-report/{{ row.id }}">Download</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    {% endif %}
+</section>
+{% endblock %}

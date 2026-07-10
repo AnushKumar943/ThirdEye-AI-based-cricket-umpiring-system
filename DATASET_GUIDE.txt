@@ -1,0 +1,54 @@
+ThirdEye Dataset Guide
+
+You need object detection datasets in YOLO format.
+
+Required classes:
+0 ball
+1 bat
+2 stump
+3 pad
+4 player
+
+Best free sources:
+1. Roboflow Universe
+   Search:
+   cricket ball detection
+   cricket object detection
+   cricket bat ball detection
+   stumps detection
+
+2. Kaggle
+   Search:
+   cricket ball dataset for YOLO
+   bat ball dataset object detection
+   cricket video dataset
+
+Recommended workflow:
+1. Download cricket ball dataset from Roboflow in YOLOv8 format.
+2. Create account on Roboflow.
+3. Search: cricket ball detection.
+4. Click Download Dataset.
+5. Select YOLOv8 format.
+6. Extract into:
+   datasets/cricket_yolo/
+
+Required final structure:
+datasets/cricket_yolo/data.yaml
+datasets/cricket_yolo/train/images
+datasets/cricket_yolo/train/labels
+datasets/cricket_yolo/valid/images
+datasets/cricket_yolo/valid/labels
+
+Then run:
+python train_yolo.py
+
+After training, copy:
+runs/detect/thirdeye_cricket_model/weights/best.pt
+
+Paste it here:
+models/best.pt
+
+Then run app:
+python app.py
+
+Now ThirdEye will automatically use YOLO instead of OpenCV fallback.

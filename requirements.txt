@@ -1,0 +1,9 @@
+flask==3.1.0
+opencv-python==4.13.0.92
+numpy==2.4.4
+matplotlib==3.10.8
+ultralytics==8.4.27
+torch
+torchvision
+reportlab==4.2.5
+psycopg[binary]>=3.2.9

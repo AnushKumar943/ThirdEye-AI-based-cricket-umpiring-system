@@ -1,0 +1,185 @@
+<!-- templates/result.html -->
+
+{% extends "base.html" %}
+
+{% block content %}
+<section class="container">
+    <h1>{{ title }}</h1>
+
+    {% if result.error %}
+        <p class="error">{{ result.error }}</p>
+    {% else %}
+
+    <div class="result-grid">
+        <div class="result-card{% if result.mode == 'HEATMAP' %} heatmap-summary-card{% endif %}">
+            <h2>Analysis Summary</h2>
+
+            <p><b>Mode:</b> {{ result.mode }}</p>
+            <p><b>Total Ball Points Detected:</b> {{ result.total_detected_points }}</p>
+            <p><b>Deliveries Shown:</b> {{ result.detected_deliveries }}</p>
+            {% if result.mode != 'HEATMAP' %}
+                <p><b>Estimated Ball Speed:</b> {{ result.ball_speed }} km/h</p>
+                <p><b>Bowling Pace Type:</b> {{ result.pace_type }}</p>
+                <p><b>Pitch Type:</b> {{ result.pitch_type }}</p>
+            {% endif %}
+            <p><b>Detector Used:</b> {{ result.detector_used }}</p>
+
+            {% if result.lbw %}
+                <hr>
+                <h3>LBW Decision</h3>
+                <div class="lbw-decision-panel">
+                    <div>
+                        <span>Pitching</span>
+                        <strong>{{ result.lbw.pitching }}</strong>
+                    </div>
+                    <div>
+                        <span>Impact</span>
+                        <strong>{{ result.lbw.impact }}</strong>
+                    </div>
+                    <div>
+                        <span>Wickets</span>
+                        <strong>{{ result.lbw.wicket }}</strong>
+                    </div>
+                    <div class="final">
+                        <span>Final Decision</span>
+                        <strong>{{ result.lbw.decision }}</strong>
+                    </div>
+                </div>
+            {% endif %}
+
+            {% if result.boundary %}
+                <hr>
+                <h3>Boundary Prediction</h3>
+                <p><b>Ground Size:</b> {{ result.boundary.ground_size }} m</p>
+                <p><b>Estimated Distance:</b> {{ result.boundary.estimated_distance }} m</p>
+                <p><b>Shot Direction:</b> {{ result.boundary.shot_direction|title }}</p>
+                <p class="decision"><b>Result:</b> {{ result.boundary.result }}</p>
+            {% endif %}
+
+            {% if result.history_id %}
+                <a class="btn" href="/report/{{ result.history_id }}">View Report</a>
+                <a class="btn ghost" href="/download-report/{{ result.history_id }}">Download Report</a>
+            {% endif %}
+        </div>
+
+        <div class="result-card">
+            <h2>Processed Video</h2>
+
+            <video id="processedVideo" class="analysis-video" controls preload="metadata" playsinline width="100%">
+                <source src="{{ '/' + result.processed_video }}">
+            </video>
+            <div class="video-controls">
+                <button type="button" data-rate="0.25">0.25x</button>
+                <button type="button" data-rate="0.5">0.5x</button>
+                <button type="button" data-rate="1">1x</button>
+            </div>
+        </div>
+    </div>
+
+    {% if result.lbw_animation %}
+        <div class="result-card">
+            <h2>LBW Ball Tracking Animation</h2>
+            <video class="pitch-animation-video" controls muted loop preload="metadata" playsinline data-autoplay-on-scroll width="100%">
+                <source src="{{ '/' + result.lbw_animation }}">
+            </video>
+        </div>
+    {% endif %}
+
+    {% if result.heatmap %}
+        <div class="result-card">
+            <h2>{{ result.heatmap_title }}</h2>
+            <img src="{{ '/' + result.heatmap }}" class="heatmap-img">
+        </div>
+    {% endif %}
+    {% if result.pitch_animation %}
+        <div class="result-card">
+            <h2>Pitch Travel Animation</h2>
+            <video class="pitch-animation-video" controls muted loop playsinline preload="metadata" data-autoplay-on-scroll width="100%">
+                <source src="{{ '/' + result.pitch_animation }}">
+            </video>
+        </div>
+    {% endif %}
+    {% if result.pitch_zone_summary %}
+    <div class="result-card">
+        <h2>Pitch Zone Summary</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Pitch Zone</th>
+                    <th>Detected Balls</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for zone, count in result.pitch_zone_summary.items() %}
+                <tr>
+                    <td>{{ zone }}</td>
+                    <td>{{ count }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endif %}
+
+
+    {% if result.boundary_animation %}
+    <div class="result-card">
+        <h2>Boundary Travel Animation</h2>
+
+        <video class="boundary-travel-video" controls muted loop playsinline preload="metadata" data-autoplay-on-scroll width="100%">
+            <source src="{{ '/' + result.boundary_animation }}">
+        </video>
+    </div>
+{% endif %}
+
+    {% endif %}
+
+    <a class="btn" href="/dashboard">Back to Dashboard</a>
+</section>
+
+<script>
+    const processedVideo = document.getElementById("processedVideo");
+    document.querySelectorAll("video").forEach((video) => {
+        video.addEventListener("loadedmetadata", () => {
+            if (Number.isFinite(video.duration) && video.duration > 0) {
+                video.currentTime = Math.min(0.05, video.duration / 10);
+            }
+        }, { once: true });
+        video.addEventListener("error", () => {
+            const card = video.closest(".result-card");
+            if (card && !card.querySelector(".video-error")) {
+                const message = document.createElement("p");
+                message.className = "video-error";
+                message.textContent = "This browser could not decode the video. Run the prediction again to generate the new WebM video format.";
+                card.appendChild(message);
+            }
+        });
+    });
+    document.querySelectorAll(".video-controls button").forEach((button) => {
+        button.addEventListener("click", () => {
+            if (processedVideo) {
+                processedVideo.playbackRate = Number(button.dataset.rate);
+            }
+        });
+    });
+
+    const scrollVideos = document.querySelectorAll("[data-autoplay-on-scroll]");
+    if ("IntersectionObserver" in window) {
+        const videoObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                const video = entry.target;
+                if (entry.isIntersecting) {
+                    video.play().catch(() => {});
+                } else {
+                    video.pause();
+                }
+            });
+        }, { threshold: 0.45 });
+        scrollVideos.forEach((video) => videoObserver.observe(video));
+    } else {
+        scrollVideos.forEach((video) => video.play().catch(() => {}));
+    }
+</script>
+{% endblock %}

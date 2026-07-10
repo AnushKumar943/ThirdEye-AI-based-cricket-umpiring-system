@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block page_title %}{{ shot.name }}{% endblock %}
+{% block content %}
+<section class="detail-layout">
+    <article class="detail-hero panel">
+        <p class="eyebrow">Cricket Shot Gallery</p>
+        <h2>{{ shot.name }}</h2>
+        <p>{{ shot.summary }}</p>
+        <div class="shot-difficulty">Difficulty Level: {{ shot.difficulty }}</div>
+        <div class="form-actions mt-3">
+            <a class="btn btn-outline-thirdeye" href="{{ back_url }}"><i class="bi bi-arrow-left"></i> Back to Gallery</a>
+            <a class="btn btn-primary-thirdeye" href="{{ shot.video_url }}" target="_blank" rel="noopener"><i class="bi bi-play-circle"></i> Shot Video</a>
+        </div>
+    </article>
+    <article class="image-card detail-image">
+        <img src="{{ shot.image_url }}" alt="{{ shot.name }}" onerror="this.src='https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=1100&q=80'">
+    </article>
+</section>
+
+<section class="content-grid two-col">
+    <article class="panel">
+        <h2>Shot Technique</h2>
+        <ul class="detail-list">
+            {% for item in shot.techniques %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </article>
+    <article class="panel">
+        <h2>Practice Drills</h2>
+        <ul class="detail-list">
+            {% for drill in shot.drills %}
+            <li>{{ drill }}</li>
+            {% endfor %}
+        </ul>
+    </article>
+</section>
+{% endblock %}

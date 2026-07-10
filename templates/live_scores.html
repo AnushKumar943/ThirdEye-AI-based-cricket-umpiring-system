@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block page_title %}Live Scores{% endblock %}
+{% block content %}
+<section class="scoreboard-shell" data-scoreboard data-live-score-page>
+    <section class="panel match-summary-panel" data-summary-panel>
+        <div class="panel-head compact-head">
+            <div>
+                <p class="eyebrow">Recorded Matches</p>
+                <h2>Match Summary</h2>
+            </div>
+            <div class="form-actions live-summary-actions">
+                <a class="btn btn-primary-thirdeye" href="/live-scores?new=1">Start Match</a>
+                <a class="btn btn-outline-thirdeye" href="/tournament">Tournament</a>
+            </div>
+        </div>
+        <div class="match-summary-list match-summary-only" data-match-tabs></div>
+    </section>
+
+    {% if show_scorecard %}
+    <section data-scorecard-view>
+        <div class="scoreboard-header">
+            <div>
+                <p class="eyebrow">Scorecard</p>
+                <h2><span data-batting-team>Team A</span> vs <span data-bowling-team>Team B</span></h2>
+            </div>
+            <div class="form-actions">
+                <a class="btn btn-outline-thirdeye btn-sm" href="/live-scores">Back to Summary</a>
+                <button class="btn btn-outline-thirdeye btn-sm" type="button" data-action="download-scorecard">Download PDF</button>
+                <div class="innings-pill">Innings <span data-innings>1</span></div>
+            </div>
+        </div>
+        <div class="innings-tabs" data-innings-tabs hidden></div>
+
+        <section class="scoreboard-main" data-scorecard-area>
+            <article class="scoreboard-score">
+                <span data-current-innings>1st Innings</span>
+                <strong><span data-runs>0</span>/<span data-wickets>0</span></strong>
+                <div class="scoreboard-meta">
+                    <span>Overs <b data-overs>0.0</b></span>
+                    <span>Run Rate <b data-run-rate>0.00</b></span>
+                    <span>Extras <b data-extras>0</b></span>
+                    <span>Target <b data-target>-</b></span>
+                </div>
+                <p class="chase-line" data-chase-line>Set up teams and start scoring.</p>
+            </article>
+
+            <article class="panel score-setup" data-score-setup>
+                <h2>Match Setup</h2>
+                <div class="score-input-grid">
+                    <label>Team 1<input class="form-control" data-team-one value="Mumbai Strikers"></label>
+                    <label>Team 2<input class="form-control" data-team-two value="Delhi Royals"></label>
+                    <label>Overs<input class="form-control" data-match-overs type="number" min="1" max="50" value="20"></label>
+                    <label>Striker<input class="form-control" data-striker-name value="Rohit Sharma"></label>
+                    <label>Non-Striker<input class="form-control" data-nonstriker-name value="Virat Kohli"></label>
+                    <label>Bowler<input class="form-control" data-bowler-name value="Jasprit Bumrah"></label>
+                </div>
+                <div class="form-actions mt-3">
+                    <button class="btn btn-primary-thirdeye" type="button" data-action="apply-setup">Apply Setup</button>
+                    <button class="btn btn-outline-thirdeye" type="button" data-action="reset-match">Reset Match</button>
+                </div>
+            </article>
+        </section>
+
+        <section class="scoring-grid" data-score-entry>
+            <article class="panel">
+                <div class="panel-head compact-head">
+                    <div>
+                        <p class="eyebrow">Ball Entry</p>
+                        <h2>Add Runs & Events</h2>
+                    </div>
+                    <button class="btn btn-outline-thirdeye btn-sm" type="button" data-action="undo">Undo</button>
+                </div>
+                <div class="run-buttons">
+                    {% for run in [0, 1, 2, 3, 4, 6] %}
+                    <button type="button" data-run="{{ run }}">{{ run }}</button>
+                    {% endfor %}
+                </div>
+                <div class="extras-grid">
+                    <button type="button" data-extra="wide">Wide +1</button>
+                    <button type="button" data-extra="noball">No Ball +1</button>
+                    <button type="button" data-extra="bye">Bye +1</button>
+                    <button type="button" data-extra="legbye">Leg Bye +1</button>
+                    <button type="button" data-action="wicket">Wicket</button>
+                    <button type="button" data-action="end-innings">End Innings</button>
+                </div>
+                <div class="new-player-row">
+                    <input class="form-control" data-new-batter placeholder="New batter name after wicket">
+                    <button class="btn btn-outline-thirdeye" type="button" data-action="set-new-batter">Set Batter</button>
+                </div>
+            </article>
+
+            <article class="panel">
+                <p class="eyebrow">This Over</p>
+                <h2>Ball-by-Ball</h2>
+                <div class="ball-log" data-current-over></div>
+                <p class="muted mb-0">Over history updates automatically after every legal sixth ball.</p>
+            </article>
+        </section>
+
+        <section class="content-grid two-col">
+            <article class="panel">
+                <h2>Batting Scorecard</h2>
+                <div class="table-wrap">
+                    <table><thead><tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr></thead><tbody data-batting-table></tbody></table>
+                </div>
+            </article>
+            <article class="panel">
+                <h2>Bowling Figures</h2>
+                <div class="table-wrap">
+                    <table><thead><tr><th>Bowler</th><th>O</th><th>M</th><th>R</th><th>W</th><th>Avg</th><th>Eco</th></tr></thead><tbody data-bowling-table></tbody></table>
+                </div>
+            </article>
+        </section>
+
+        <section class="content-grid two-col">
+            <article class="panel team-scorecards">
+                <h2>Team Scorecards</h2>
+                <div class="team-scorecard-grid" data-team-scorecards></div>
+            </article>
+            <article class="panel"><h2>Over Wise Details</h2><div class="over-list" data-over-list></div></article>
+            <article class="panel"><h2>Innings Summary</h2><div class="innings-summary" data-innings-summary></div></article>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head compact-head">
+                <div><p class="eyebrow">Run Graph</p><h2>Runs Per Over</h2></div>
+                <button class="btn btn-primary-thirdeye btn-sm" type="button" data-action="save-match">Save Scorecard</button>
+            </div>
+            <div class="over-chart centered-chart" data-over-chart></div>
+        </section>
+    </section>
+    {% endif %}
+
+    <div class="winner-overlay" data-winner-overlay hidden>
+        <div class="winner-card">
+            <div class="winner-ball"></div>
+            <p class="eyebrow">Match Result</p>
+            <h2 data-winner-text></h2>
+            <p data-winner-player></p>
+            <button class="btn btn-primary-thirdeye" type="button" data-action="close-winner">Go to Score Card</button>
+        </div>
+    </div>
+</section>
+{% endblock %}

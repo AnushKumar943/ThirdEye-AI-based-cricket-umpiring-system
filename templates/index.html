@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-brand">
+            <img src="{{ url_for('static', filename='images/thirdeye-logo-transparent.png') }}" alt="ThirdEye Cricket AI Umpiring System logo">
+            <h1 class="project-title">
+                <span class="project-title-main">THIRDEYE</span>
+                <span class="project-title-sub">Smart Cricket Umpiring & Analytics System</span>
+            </h1>
+        </div>
+        <p>AI-based cricket practice analyzer for LBW simulation, boundary prediction, and pitch heatmap analysis.</p>
+        <a class="btn btn-primary-thirdeye" href="/dashboard">Start Analysis</a>
+    </div>
+</section>
+{% endblock %}

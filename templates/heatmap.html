@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block page_title %}Pitch Heat Map{% endblock %}
+{% block content %}
+<section class="content-grid two-col">
+    <article class="panel">
+        <p class="eyebrow">Generate Heat Map</p>
+        <h2>Pitch Visualization</h2>
+        {% if error %}<p class="error" data-alert-message="{{ error }}">{{ error }}</p>{% endif %}
+        <form method="POST" enctype="multipart/form-data" class="modern-form">
+            <label>Input Type</label>
+            <select class="form-select" data-live-select>
+                <option>Recorded Video</option>
+                <option value="/live">Live Camera</option>
+            </select>
+            <label>Upload One Over Video</label>
+            <input class="form-control" type="file" name="video" accept="video/*" required data-cricket-video>
+            <div class="form-actions">
+                <button class="btn btn-primary-thirdeye" type="submit"><i class="bi bi-fire"></i> Generate Heat Map</button>
+                <a class="btn btn-outline-thirdeye" href="/live"><i class="bi bi-camera-video"></i> Open Live Camera</a>
+            </div>
+        </form>
+    </article>
+    <article class="panel">
+        <p class="eyebrow">Interactive Heat Map</p>
+        <h2>Ball Impact Locations</h2>
+        <div class="pitch-map interactive-map">
+            {% for point in [(20,28),(35,46),(52,36),(61,58),(73,42),(45,70),(30,61)] %}
+            <span class="impact-dot" style="left: {{ point[0] }}%; top: {{ point[1] }}%;"></span>
+            {% endfor %}
+        </div>
+    </article>
+</section>
+{% endblock %}

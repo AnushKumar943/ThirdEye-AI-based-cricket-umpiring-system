@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block page_title %}Cricket Techniques{% endblock %}
+{% block content %}
+<section class="content-grid three-col">
+    {% for slug, technique in techniques.items() %}
+    <a class="image-card feature-link" href="{{ url_for('technique_detail', slug=slug) }}">
+        <img src="https://images.unsplash.com/{{ technique.image }}?auto=format&fit=crop&w=900&q=80" alt="{{ technique.name }}" onerror="this.src='https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=900&q=80'">
+        <div>
+            <h3>{{ technique.name }}</h3>
+            <p>{{ technique.summary }}</p>
+            <span class="read-more">Open technique guide</span>
+        </div>
+    </a>
+    {% endfor %}
+</section>
+{% endblock %}

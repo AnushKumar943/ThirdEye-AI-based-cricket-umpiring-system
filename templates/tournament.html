@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block page_title %}Tournament{% endblock %}
+{% block content %}
+<section class="tournament-shell" data-tournament>
+    <section class="panel">
+        <div class="panel-head compact-head">
+            <div><p class="eyebrow">Tournament Details</p><h2>Tournament Manager</h2></div>
+            <button class="btn btn-primary-thirdeye" data-tournament-action="show-create" type="button">Create Tournament</button>
+        </div>
+        <div class="tournament-summary" data-tournament-summary></div>
+    </section>
+
+    <section class="panel" data-tournament-form hidden>
+        <h2>Create Tournament</h2>
+        <div class="score-input-grid">
+            <label>Tournament Name<input class="form-control" data-tournament-name value="ThirdEye Premier League"></label>
+            <label>Number of Teams<input class="form-control" data-team-count type="number" min="2" max="12" value="4"></label>
+            <label>Overs<input class="form-control" data-tournament-overs type="number" min="1" max="50" value="5"></label>
+            <label>Ground Name<input class="form-control" data-ground-name value="Greenfield Cricket Ground"></label>
+            <label>Timing<input class="form-control" data-tournament-time value="9:00 AM"></label>
+            <label>Fixture Type
+                <select class="form-select" data-fixture-type>
+                    <option value="auto">Auto League Fixtures</option>
+                    <option value="manual">Manual Fixtures</option>
+                </select>
+            </label>
+            <label class="wide">Teams Name<textarea class="form-control" data-team-names rows="3">Mumbai Strikers
+Delhi Royals
+Chennai Kings
+Bengal Tigers</textarea></label>
+            <label class="wide">Manual Fixtures<textarea class="form-control" data-manual-fixtures rows="3" placeholder="Mumbai Strikers vs Delhi Royals"></textarea></label>
+        </div>
+        <button class="btn btn-primary-thirdeye mt-3" data-tournament-action="create" type="button">Submit Tournament</button>
+    </section>
+
+    <section class="panel">
+        <div class="tabs">
+            <button class="active" data-tab-button="matches">Matches</button>
+            <button data-tab-button="stats">Stats</button>
+            <button data-tab-button="points">Points Table</button>
+        </div>
+        <div data-tab-panel="matches"></div>
+        <div data-tab-panel="stats" hidden></div>
+        <div data-tab-panel="points" hidden></div>
+    </section>
+</section>
+{% endblock %}
